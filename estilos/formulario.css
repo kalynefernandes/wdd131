@@ -1,0 +1,136 @@
+:root {
+  --cor-primaria: #16324f;
+  --cor-secundaria: #1f6f78;
+  --cor-fundo: #f4f6f9;
+  --cor-cartao: #ffffff;
+  --cor-texto: #1b2430;
+  --cor-borda: #52606d;
+  --cor-destaque: #9e2a2b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Source Sans 3", sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.5;
+}
+
+h1, h2, legend {
+  font-family: "Montserrat", sans-serif;
+}
+
+.container {
+  width: min(720px, 92%);
+  margin: 0 auto;
+}
+
+.site-header,
+.site-footer {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  padding: 1.25rem 0;
+}
+
+.site-header p,
+.site-footer p {
+  margin: 0.25rem 0 0;
+}
+
+main.container {
+  padding: 2rem 0;
+}
+
+.review-form,
+.confirmation-card {
+  background-color: var(--cor-cartao);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid #cbd2d9;
+}
+
+.field-group {
+  margin-bottom: 1.25rem;
+  border: 0;
+  padding: 0;
+}
+
+label,
+legend {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.obrigatorio {
+  color: var(--cor-destaque);
+}
+
+input[type="text"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--cor-texto);
+  background-color: #ffffff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+}
+
+.stars-row,
+.checkbox-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.stars-row label,
+.checkbox-list label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 400;
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+.btn-submit,
+.btn-link {
+  display: inline-block;
+  background-color: var(--cor-secundaria);
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 0.75rem 1.4rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-submit:hover,
+.btn-link:hover {
+  background-color: var(--cor-primaria);
+}
+
+.counter-box {
+  font-size: 1.1rem;
+  margin: 1rem 0 1.25rem;
+}
+
+@media (min-width: 600px) {
+  .stars-row {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .checkbox-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
