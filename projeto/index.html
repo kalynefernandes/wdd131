@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VivaCapilar | Cuidados e Regeneração Capilar</title>
+  <meta name="description" content="Guia educativo sobre saúde do couro cabeludo, rotina de cuidados capilares e protocolos não cirúrgicos de recuperação dos fios com filtro interativo e solicitação de avaliação.">
+  <meta name="author" content="Kalyne Lowhanne Santos Pereira">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos/vivacapilar.css">
+  <script src="scripts/vivacapilar.js" defer></script>
+</head>
+<body>
+  <header class="topo-site">
+    <div class="container-topo">
+      <a href="index.html" class="marca-site">VivaCapilar</a>
+      <button type="button" id="btn-menu" class="btn-menu" aria-expanded="false" aria-controls="menu-navegacao">
+        Menu
+      </button>
+      <nav id="menu-navegacao" class="menu-navegacao" aria-label="Navegação principal">
+        <a href="#protocolos">Protocolos</a>
+        <a href="#avaliacao">Avaliação</a>
+        <a href="planejamento-do-site.html">Planejamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div class="hero-texto">
+        <h1 id="titulo-principal">Saúde do couro cabeludo e recuperação capilar não cirúrgica</h1>
+        <p>Entenda os sinais iniciais de afinamento e queda, conheça hábitos diários de prevenção e explore protocolos informativos adaptados ao seu objetivo.</p>
+        <a href="#protocolos" class="btn-primario">Explorar protocolos</a>
+      </div>
+      <div class="hero-midia">
+        <img src="imagens/hero-capilar.jpg" alt="Cuidados capilares e avaliação do couro cabeludo">
+      </div>
+    </section>
+
+    <section id="protocolos" class="secao-protocolos" aria-labelledby="titulo-protocolos">
+      <div class="cabecalho-secao">
+        <h2 id="titulo-protocolos">Protocolos e Cuidados Capilares</h2>
+        <p id="resumo-filtro">Exibindo todos os protocolos disponíveis.</p>
+      </div>
+
+      <div class="filtros-grupo" role="group" aria-label="Filtrar protocolos por categoria">
+        <button type="button" class="filtro-btn ativo" data-categoria="todos">Todos</button>
+        <button type="button" class="filtro-btn" data-categoria="prevencao">Prevenção</button>
+        <button type="button" class="filtro-btn" data-categoria="fortalecimento">Fortalecimento</button>
+        <button type="button" class="filtro-btn" data-categoria="couro-cabeludo">Couro Cabeludo</button>
+      </div>
+
+      <div id="lista-protocolos" class="grid-protocolos"></div>
+    </section>
+
+    <section id="avaliacao" class="secao-formulario" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Solicite uma Orientação Inicial</h2>
+      <p>Preencha seus dados para registrar seu interesse e manter sua categoria preferida salva no navegador.</p>
+
+      <form id="form-orientacao" class="formulario-capilar" novalidate>
+        <div class="campo-grupo">
+          <label for="nome-paciente">Nome completo *</label>
+          <input type="text" id="nome-paciente" name="nome" required placeholder="Ex.: Ana Paula">
+        </div>
+
+        <div class="campo-grupo">
+          <label for="contato-paciente">Telefone ou WhatsApp *</label>
+          <input type="tel" id="contato-paciente" name="contato" required placeholder="(19) 99999-9999">
+        </div>
+
+        <div class="campo-grupo">
+          <label for="objetivo-foco">Principal objetivo capilar *</label>
+          <select id="objetivo-foco" name="objetivo" required>
+            <option value="">Selecione uma opção...</option>
+            <option value="prevencao">Prevenção de queda e afinamento</option>
+            <option value="fortalecimento">Fortalecimento e densidade dos fios</option>
+            <option value="couro-cabeludo">Equilíbrio e saúde do couro cabeludo</option>
+          </select>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="observacoes-fios">Observações (opcional)</label>
+          <textarea id="observacoes-fios" name="observacoes" rows="3" placeholder="Conte brevemente o que você observa nos fios ou no couro cabeludo..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primario">Registrar solicitação</button>
+      </form>
+
+      <div id="mensagem-confirmacao" class="caixa-feedback" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="rodape-site">
+    <p>© 2026 VivaCapilar | Kalyne Fernandes | WDD 131</p>
+  </footer>
+</body>
+</html>
