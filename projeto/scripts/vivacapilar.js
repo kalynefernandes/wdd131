@@ -1,129 +1,156 @@
-const CHAVE_FILTRO_STORAGE = "vivacapilar_filtro_selecionado";
-const CHAVE_SOLICITACAO_STORAGE = "vivacapilar_ultima_solicitacao";
+const CHAVE_SOLICITACAO = "vivacapilar_ultima_solicitacao";
 
 const protocolosCapilares = [
   {
-    id: "tricoscopia-preventiva",
+    id: "mapeamento-prevencao",
     titulo: "Mapeamento e Prevenção Inicial",
     categoria: "prevencao",
-    rotuloCategoria: "Prevenção",
+    rotuloCategoria: "PREVENÇÃO",
     imagem: "imagens/protocolo-prevencao.jpg",
-    alt: "Avaliação preventiva do couro cabeludo e dos fios",
+    alt: "Acompanhamento de prevenção capilar e análise dos fios",
     descricao: "Identificação precoce de sinais de afinamento e definição de hábitos diários para preservar a densidade capilar."
   },
   {
-    id: "bioestimulo-folicular",
+    id: "fortalecimento-folicular",
     titulo: "Fortalecimento Folicular Não Cirúrgico",
     categoria: "fortalecimento",
-    rotuloCategoria: "Fortalecimento",
+    rotuloCategoria: "FORTALECIMENTO",
     imagem: "imagens/protocolo-fortalecimento.jpg",
-    alt: "Protocolo focado no fortalecimento da raiz e dos fios",
+    alt: "Aplicação de cuidado de fortalecimento folicular no couro cabeludo",
     descricao: "Abordagem direcionada ao suporte nutricional e estímulo dos folículos para fios mais resistentes e encorpados."
   },
   {
     id: "equilibrio-couro-cabeludo",
     titulo: "Equilíbrio do Couro Cabeludo",
     categoria: "couro-cabeludo",
-    rotuloCategoria: "Couro Cabeludo",
+    rotuloCategoria: "COURO CABELUDO",
     imagem: "imagens/protocolo-couro-cabeludo.jpg",
-    alt: "Cuidados voltados ao equilíbrio e limpeza do couro cabeludo",
+    alt: "Avaliação do equilíbrio e saúde do couro cabeludo",
     descricao: "Rotina de cuidado para controlar oleosidade, sensibilidade e desconfortos mantendo o ambiente folicular saudável."
   }
 ];
 
-const containerProtocolos = document.querySelector("#lista-protocolos");
-const resumoFiltro = document.querySelector("#resumo-filtro");
-const botoesFiltro = document.querySelectorAll(".filtro-btn");
-const botaoMenu = document.querySelector("#btn-menu");
-const menuNavegacao = document.querySelector("#menu-navegacao");
-const formularioOrientacao = document.querySelector("#form-orientacao");
-const caixaFeedback = document.querySelector("#mensagem-confirmacao");
-
-function obterProtocolosFiltrados(categoriaSelecionada) {
+function filtrarProtocolos(categoriaSelecionada) {
   if (categoriaSelecionada === "todos") {
     return protocolosCapilares;
   }
-  return protocolosCapilares.filter((item) => item.categoria === categoriaSelecionada);
+  return protocolosCapilares.filter((protocolo) => protocolo.categoria === categoriaSelecionada);
 }
 
-function atualizarBotaoAtivo(categoriaSelecionada) {
-  botoesFiltro.forEach((botao) => {
-    const estaAtivo = botao.dataset.categoria === categoriaSelecionada;
-    botao.classList.toggle("ativo", estaAtivo);
-  });
-}
+function renderizarProtocolos(categoriaSelecionada = "todos") {
+  const listaContainer = document.querySelector("#lista-protocolos");
+  const statusFiltro = document.querySelector("#status-filtro");
 
-function renderizarProtocolos(categoriaSelecionada) {
-  const itensFiltrados = obterProtocolosFiltrados(categoriaSelecionada);
-  atualizarBotaoAtivo(categoriaSelecionada);
-
-  resumoFiltro.textContent = `Exibindo ${itensFiltrados.length} protocolo(s) na categoria "${categoriaSelecionada}".`;
-
-  containerProtocolos.innerHTML = itensFiltrados
-    .map(
-      (protocolo) => `
-        <article class="cartao-protocolo">
-          <img src="${protocolo.imagem}" alt="${protocolo.alt}" loading="lazy">
-          <span class="etiqueta-categoria">${protocolo.rotuloCategoria}</span>
-          <h3>${protocolo.titulo}</h3>
-          <p>${protocolo.descricao}</p>
-        </article>
-      `
-    )
-    .join("");
-}
-
-function salvarPreferenciaNoStorage(chave, valor) {
-  localStorage.setItem(chave, valor);
-}
-
-function tratarEnvioFormulario(evento) {
-  evento.preventDefault();
-
-  const nome = document.querySelector("#nome-paciente").value.trim();
-  const contato = document.querySelector("#contato-paciente").value.trim();
-  const objetivo = document.querySelector("#objetivo-foco").value;
-
-  if (!nome || !contato || !objetivo) {
-    caixaFeedback.textContent = "Por favor, preencha nome, contato e objetivo capilar antes de registrar.";
+  if (!listaContainer) {
     return;
   }
 
-  const registroSolicitacao = {
-    nome,
-    contato,
-    objetivo,
-    dataRegistro: new Date().toLocaleDateString("pt-BR")
-  };
+  const listaFiltrada = filtrarProtocolos(categoriaSelecionada);
 
-  salvarPreferenciaNoStorage(CHAVE_SOLICITACAO_STORAGE, JSON.stringify(registroSolicitacao));
-  salvarPreferenciaNoStorage(CHAVE_FILTRO_STORAGE, objetivo);
-  renderizarProtocolos(objetivo);
+  if (statusFiltro) {
+    statusFiltro.textContent = `Exibindo ${listaFiltrada.length} protocolo(s) na categoria "${categoriaSelecionada}".`;
+  }
 
-  caixaFeedback.textContent = `Solicitação registrada para ${nome} (${registroSolicitacao.dataRegistro}) com foco em "${objetivo}".`;
-  formularioOrientacao.reset();
+  const cartoesHtml = listaFiltrada.map((item) => `
+    <article class="cartao-protocolo">
+      <img src="${item.imagem}" alt="${item.alt}" loading="lazy">
+      <div class="cartao-corpo">
+        <span class="etiqueta-categoria">${item.rotuloCategoria}</span>
+        <h3>${item.titulo}</h3>
+        <p>${item.descricao}</p>
+      </div>
+    </article>
+  `);
+
+  listaContainer.innerHTML = cartoesHtml.join("");
 }
 
-botaoMenu.addEventListener("click", () => {
-  const estaAberto = menuNavegacao.classList.toggle("aberto");
-  botaoMenu.setAttribute("aria-expanded", String(estaAberto));
-});
+function configurarFiltros() {
+  const botoesFiltro = document.querySelectorAll(".filtro-btn");
 
-botoesFiltro.forEach((botao) => {
-  botao.addEventListener("click", () => {
-    const categoriaEscolhida = botao.dataset.categoria;
-    salvarPreferenciaNoStorage(CHAVE_FILTRO_STORAGE, categoriaEscolhida);
-    renderizarProtocolos(categoriaEscolhida);
+  if (botoesFiltro.length === 0) {
+    return;
+  }
+
+  botoesFiltro.forEach((botao) => {
+    botao.addEventListener("click", () => {
+      const categoria = botao.dataset.categoria;
+
+      botoesFiltro.forEach((btn) => btn.classList.remove("ativo"));
+      botao.classList.add("ativo");
+
+      renderizarProtocolos(categoria);
+    });
   });
-});
-
-formularioOrientacao.addEventListener("submit", tratarEnvioFormulario);
-
-const filtroSalvo = localStorage.getItem(CHAVE_FILTRO_STORAGE) || "todos";
-renderizarProtocolos(filtroSalvo);
-
-const ultimaSolicitacaoSalva = localStorage.getItem(CHAVE_SOLICITACAO_STORAGE);
-if (ultimaSolicitacaoSalva) {
-  const dadosSalvos = JSON.parse(ultimaSolicitacaoSalva);
-  caixaFeedback.textContent = `Última solicitação salva neste navegador: ${dadosSalvos.nome} (${dadosSalvos.dataRegistro}).`;
 }
+
+function exibirSolicitacaoSalva() {
+  const retornoBox = document.querySelector("#retorno-solicitacao");
+  const selectObjetivo = document.querySelector("#objetivo-capilar");
+
+  if (!retornoBox) {
+    return;
+  }
+
+  const dadosSalvosTexto = localStorage.getItem(CHAVE_SOLICITACAO);
+
+  if (!dadosSalvosTexto) {
+    return;
+  }
+
+  const dadosSalvos = JSON.parse(dadosSalvosTexto);
+
+  if (selectObjetivo && dadosSalvos.objetivoCapilar) {
+    selectObjetivo.value = dadosSalvos.objetivoCapilar;
+  }
+
+  retornoBox.innerHTML = `
+    <p><strong>Última preferência salva:</strong> ${dadosSalvos.nomeCompleto} (${dadosSalvos.telefoneWhatsapp}) — Objetivo: <em>${dadosSalvos.objetivoCapilar}</em>.</p>
+  `;
+}
+
+function configurarFormulario() {
+  const formulario = document.querySelector("#form-orientacao");
+  const retornoBox = document.querySelector("#retorno-solicitacao");
+
+  if (!formulario || !retornoBox) {
+    return;
+  }
+
+  formulario.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+
+    const nome = document.querySelector("#nome-completo").value.trim();
+    const telefone = document.querySelector("#telefone-whatsapp").value.trim();
+    const objetivo = document.querySelector("#objetivo-capilar").value;
+    const observacoes = document.querySelector("#observacoes").value.trim();
+
+    if (nome === "" || telefone === "" || objetivo === "") {
+      retornoBox.innerHTML = `<p class="erro-form">Por favor, preencha nome, telefone/WhatsApp e objetivo capilar.</p>`;
+      return;
+    }
+
+    const registroSolicitacao = {
+      nomeCompleto: nome,
+      telefoneWhatsapp: telefone,
+      objetivoCapilar: objetivo,
+      observacoes: observacoes || "Sem observações adicionais."
+    };
+
+    localStorage.setItem(CHAVE_SOLICITACAO, JSON.stringify(registroSolicitacao));
+
+    retornoBox.innerHTML = `
+      <p><strong>Solicitação registrada!</strong> Obrigado, ${registroSolicitacao.nomeCompleto}. Sua preferência (${registroSolicitacao.objetivoCapilar}) foi salva neste navegador.</p>
+    `;
+
+    formulario.reset();
+    document.querySelector("#objetivo-capilar").value = registroSolicitacao.objetivoCapilar;
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderizarProtocolos("todos");
+  configurarFiltros();
+  configurarFormulario();
+  exibirSolicitacaoSalva();
+});

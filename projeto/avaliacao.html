@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avaliação e Orientação | VivaCapilar</title>
+  <meta name="description" content="Solicite uma orientação inicial sobre cuidados capilares e registre seu objetivo principal no VivaCapilar.">
+  <meta name="author" content="Kalyne Lowhanne Santos Pereira">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos/vivacapilar.css">
+  <script src="scripts/vivacapilar.js" defer></script>
+</head>
+<body>
+  <header class="topo-site">
+    <div class="container topo-conteudo">
+      <a class="marca" href="index.html">VivaCapilar</a>
+      <nav aria-label="Navegação principal">
+        <ul class="menu-navegacao">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="protocolos.html">Protocolos</a></li>
+          <li><a href="avaliacao.html" aria-current="page">Avaliação</a></li>
+          <li><a href="planejamento-do-site.html">Planejamento</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container pagina-interna">
+    <section class="cabecalho-pagina">
+      <h1>Solicite uma Orientação Inicial</h1>
+      <p>Preencha seus dados para registrar seu interesse e manter sua preferência salva no navegador.</p>
+    </section>
+
+    <section class="secao-formulario">
+      <form id="form-orientacao" class="formulario-orientacao">
+        <div class="campo-form">
+          <label for="nome-completo">Nome completo *</label>
+          <input type="text" id="nome-completo" name="nomeCompleto" placeholder="Ex.: Ana Paula" required>
+        </div>
+
+        <div class="campo-form">
+          <label for="telefone-whatsapp">Telefone ou WhatsApp *</label>
+          <input type="tel" id="telefone-whatsapp" name="telefoneWhatsapp" placeholder="(19) 99999-9999" required>
+        </div>
+
+        <div class="campo-form">
+          <label for="objetivo-capilar">Principal objetivo capilar *</label>
+          <select id="objetivo-capilar" name="objetivoCapilar" required>
+            <option value="">Selecione uma opção</option>
+            <option value="prevencao">Mapeamento e Prevenção Inicial</option>
+            <option value="fortalecimento">Fortalecimento Folicular Não Cirúrgico</option>
+            <option value="couro-cabeludo">Equilíbrio do Couro Cabeludo</option>
+          </select>
+        </div>
+
+        <div class="campo-form">
+          <label for="observacoes">Observações (opcional)</label>
+          <textarea id="observacoes" name="observacoes" rows="4" placeholder="Conte brevemente o que você observa nos fios ou no couro cabeludo..."></textarea>
+        </div>
+
+        <button type="submit" class="botao-primario">Registrar solicitação</button>
+      </form>
+
+      <div id="retorno-solicitacao" class="retorno-solicitacao" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="rodape-site">
+    <div class="container rodape-conteudo">
+      <p>© 2026 VivaCapilar | Kalyne Fernandes | WDD 131</p>
+      <nav aria-label="Links do rodapé">
+        <a href="index.html">Início</a>
+        <a href="protocolos.html">Protocolos</a>
+        <a href="avaliacao.html">Avaliação</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
